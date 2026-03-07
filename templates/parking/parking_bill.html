@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div style="max-width: 700px; margin: 50px auto; padding: 30px; background: #fff; 
+            border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
+    
+    <h2 style="color: #007bff; margin-bottom: 20px; text-align: left;">🧾 Parking Bill</h2>
+
+    <p><strong>Vehicle:</strong> {{ parking.vehicle.vehicle_number }}</p>
+    <p><strong>Slot:</strong> {{ parking.parking_slot.slot_number }}</p>
+    <p><strong>Entry Time:</strong> {{ parking.entry_time }}</p>
+    <p><strong>Exit Time:</strong> {{ parking.exit_time }}</p>
+    <p><strong>Duration:</strong> {{ hours }} hour(s)</p>
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+
+    <h3 style="color: #28a745; margin-bottom: 30px;">Total Amount: ₹{{ amount }}</h3>
+
+    <a href="{% url 'parking_payment' parking.id %}" style="text-decoration: none;">
+        <button style="background-color: #007bff; color: white; padding: 12px 25px; font-size: 16px; 
+                       border: none; border-radius: 10px; cursor: pointer; transition: 0.3s;">
+            💳 Proceed to Payment
+        </button>
+    </a>
+
+    <p style="margin-top: 10px; font-size: 14px; color: #dc3545;">⚠️ No refund available after payment.</p>
+</div>
+{% endblock %}

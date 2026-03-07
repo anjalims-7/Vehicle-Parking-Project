@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<style>
+    .feedback-card {
+        max-width: 500px;
+        margin: 0 auto;   /* no top space */
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .feedback-title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #0d6efd;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .feedback-label {
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .feedback-card input,
+    .feedback-card textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .feedback-btn {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        background: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .feedback-btn:hover {
+        background: #0b5ed7;
+    }
+</style>
+
+<div class="feedback-card">
+    <h1 class="feedback-title">Edit Feedback</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <label class="feedback-label">Rating (1-5)</label>
+        {{ form.rating }}
+
+        <label class="feedback-label">Comment</label>
+        {{ form.comment }}
+
+        <input type="submit" value="Update Feedback" class="feedback-btn">
+    </form>
+</div>
+
+{% endblock %}

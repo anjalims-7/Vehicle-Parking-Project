@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="container" style="max-width: 700px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
+    <h1 style="text-align:center; margin-bottom: 20px;">My Feedback</h1>
+
+    {% if feedbacks %}
+        {% for fb in feedbacks %}
+            <div class="feedback-item" style="border-bottom:1px solid #ddd; padding:15px 20px; margin-bottom:15px; border-radius:10px; background:#f9f9f9;">
+                
+                <div class="feedback-header" style="font-weight:bold; color:#007bff; margin-bottom:5px; font-size:16px;">
+                    {% if fb.parking %}
+                        Parking ID: {{ fb.parking.id }}
+                    {% else %}
+                        General Feedback
+                    {% endif %}
+                </div>
+
+                <!-- Star Rating -->
+                <div class="stars" style="color:#ffca08; font-size:18px; margin-bottom:5px;">
+                    {% for i in "12345"|make_list %}
+                        {% if forloop.counter <= fb.rating %}
+                            &#9733;
+                        {% else %}
+                            &#9734;
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="feedback-comment" style="margin:5px 0; word-wrap: break-word; font-size:14px; color:#333;">
+                    {{ fb.comment|linebreaks }}
+                </div>
+                
+                <div class="feedback-date" style="font-size:12px; color:#555;">{{ fb.created_at|date:"M d, Y H:i" }}</div>
+                
+                <!-- Buttons -->
+                <div class="feedback-actions" style="margin-top:10px;">
+                    <a href="{% url 'edit_feedback' fb.id %}" style="text-decoration:none; background-color:#007bff; color:white; padding:5px 12px; border-radius:5px; font-size:13px; margin-right:8px;">Edit</a>
+                    <a href="{% url 'delete_feedback' fb.id %}" style="text-decoration:none; background-color:#dc3545; color:white; padding:5px 12px; border-radius:5px; font-size:13px;" onclick="return confirm('Are you sure you want to delete this feedback?');">Delete</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center; color:#555;">You haven’t submitted any feedback yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

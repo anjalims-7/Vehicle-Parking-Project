@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<center>
+
+<h2 style="color:#333; font-family: Arial, sans-serif; margin-bottom: 20px;">
+    Add Vehicle
+</h2>
+
+<form method="post"
+      style="background:#fff; padding:20px; max-width:400px; border-radius:8px;
+             box-shadow:0 0 10px rgba(0,0,0,0.1);">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit"
+            style="background:#4CAF50; color:white; padding:10px 15px;
+                   border:none; border-radius:4px; cursor:pointer;">
+        Add Vehicle
+    </button>
+
+    <p style="margin-top:15px; text-align:center;">
+        <a href="{% url 'vehicle_list' %}"
+           style="color:#4CAF50; text-decoration:none;">
+           View My Vehicles
+        </a>
+    </p>
+</form>
+
+</center>
+
+<!-- Fix dropdown inside form -->
+<style>
+form input, form select, form textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+form button {
+    width: 100%;
+}
+
+form select {
+    display: block;
+}
+</style>
+
+{% endblock %}

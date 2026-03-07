@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<center>
+    <div style="width: 400px; padding: 30px; border: 1px solid #ccc; border-radius: 10px; background-color: #f9f9f9; 
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+
+        <h2 style="color:#333; margin-bottom: 25px;">Create Your Account</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Full Name" required
+                   style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 5px; border:1px solid #ccc;"><br>
+
+            <input type="email" name="email" placeholder="Email Address" required
+                   style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 5px; border:1px solid #ccc;"><br>
+
+            <input type="text" name="phone" placeholder="Phone Number" required
+                   style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 5px; border:1px solid #ccc;"><br>
+
+            <input type="text" name="place" placeholder="Place" required
+                   style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 5px; border:1px solid #ccc;"><br>
+
+            <input type="password" name="password" placeholder="Password" required
+                   style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 5px; border:1px solid #ccc;"><br>
+
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required
+                   style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 5px; border:1px solid #ccc;"><br>
+
+            <button type="submit" 
+                    style="width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 5px; 
+                           font-weight:bold; cursor:pointer;">
+                Register
+            </button>
+        </form>
+
+        <p style="margin-top: 15px; font-size: 14px;">
+            Already have an account? <a href="{% url 'userlogin' %}">Login here</a>
+        </p>
+    </div>
+</center>
+
+{% endblock %}

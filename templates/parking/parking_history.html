@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<a href="{% url 'home' %}" style="text-decoration: none; color: inherit;">
+    <h2 style="margin-bottom: 20px; cursor: pointer;">🚗 Parking History</h2>
+</a>
+<table style="width:100%; border-collapse:collapse;">
+    <tr style="background:#f5f5f5;">
+        <th style="padding:10px;">Vehicle</th>
+        <th>Slot</th>
+        <th>Entry Time</th>
+        <th>Exit Time</th>
+        <th>Status</th>
+    </tr>
+
+    {% for p in parkings %}
+    <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:10px;">{{ p.vehicle.vehicle_number }}</td>
+        <td>{{ p.parking_slot.slot_number }}</td>
+        <td>{{ p.entry_time }}</td>
+        <td>
+            {% if p.exit_time %}
+                {{ p.exit_time }}
+            {% else %}
+                —
+            {% endif %}
+        </td>
+        <td>
+            {% if p.is_active %}
+                <span style="color:green;">Active</span>
+            {% else %}
+                <span style="color:red;">Exited</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" style="padding:15px;">No parking history found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

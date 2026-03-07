@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div style="max-width: 500px; margin: 50px auto; padding: 40px; background: #fff; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; font-family: Arial, sans-serif;">
+
+    <h2 style="color: #28a745; margin-bottom: 20px;">🎉 Payment Successful!</h2>
+
+    <p style="font-size: 16px; margin-bottom: 10px;">Thank you, <strong>{{ parking.user.username }}</strong>!</p>
+    <p style="font-size: 16px; margin-bottom: 10px;">Amount Paid: <strong>₹{{ parking.amount }}</strong></p>
+    <p style="font-size: 14px; color: #555; margin-bottom: 30px;">Payment Time: {{ parking.payment_time|date:"d M Y, H:i" }}</p>
+
+    <div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+        <a href="{% url 'receipt_download' parking.id %}" style="text-decoration: none; width: 100%;">
+            <button style="width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: 0.3s;">
+                💾 Download Receipt
+            </button>
+        </a>
+
+        <a href="{% url 'feedback_parking' parking.id %}" style="text-decoration: none; width: 100%;">
+            <button style="width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: 0.3s;">
+                ✍ Leave Feedback
+            </button>
+        </a>
+
+        <a href="{% url 'home' %}" style="text-decoration: none; width: 100%;">
+            <button style="width: 100%; padding: 12px; background-color: #6c757d; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: 0.3s;">
+                🏠 Go to Home
+            </button>
+        </a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="feedback-container" style="
+    max-width: 500px; 
+    margin: 50px auto; 
+    padding: 30px; 
+    background: #fff; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    font-family: Arial, sans-serif;
+">
+    <h1 style="text-align:center; color:#007bff; margin-bottom: 25px;">Parking Feedback</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 20px;">
+            <label for="id_rating" style="font-weight:bold;">Rating (1–5)</label>
+            {{ form.rating }}
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="id_comment" style="font-weight:bold;">Comment</label>
+            {{ form.comment }}
+        </div>
+
+        <input type="submit" value="Submit Feedback" style="
+            width: 100%; 
+            background-color: #007bff; 
+            color: white; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 10px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            transition: 0.3s;
+        " onmouseover="this.style.backgroundColor='#0056b3'" onmouseout="this.style.backgroundColor='#007bff'">
+    </form>
+</div>
+
+<style>
+    /* Style form fields directly */
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+</style>
+{% endblock %}

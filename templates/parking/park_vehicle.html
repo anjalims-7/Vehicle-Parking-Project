@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<h2 style="color:#333; font-family: Arial, sans-serif;">Park Your Vehicle</h2>
+
+<form method="post" style="background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 5px rgba(0,0,0,0.1);">
+    {% csrf_token %}
+
+    <label>Select Vehicle:</label>
+    <select name="vehicle" required style="padding:6px; margin:5px 0; width:100%; border-radius:4px;">
+        <option value="">--Select Vehicle--</option>
+        {% for v in vehicles %}
+            <option value="{{ v.id }}" {% if selected_vehicle and v.id == selected_vehicle.id %}selected{% endif %}>
+                {{ v.vehicle_number }}
+            </option>
+        {% endfor %}
+    </select>
+    <br>
+
+    <label>Select Parking Slot:</label>
+    <select name="slot" required style="padding:6px; margin:5px 0; width:100%; border-radius:4px;">
+        <option value="">--Select Slot--</option>
+        {% for s in available_slots %}
+            <option value="{{ s.id }}">{{ s.slot_number }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit" style="background:#4CAF50; color:white; padding:8px 16px; border:none; border-radius:4px; cursor:pointer;">
+        🚗 Park Vehicle
+    </button>
+</form>
+
+{% endblock %}

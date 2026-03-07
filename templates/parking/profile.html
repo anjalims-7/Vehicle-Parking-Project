@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<a href="{% url 'home' %}" style="text-decoration: none; color: inherit;">
+    <h2 style="color:#222; margin-bottom:25px; text-align:center; font-weight:600; cursor: pointer;">
+        My Profile
+    </h2>
+</a>
+
+<div style="
+    background:#ffffff;
+    padding:30px;
+    border-radius:12px;
+    max-width:480px;
+    margin:0 auto;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+">
+
+    <div style="margin-bottom:15px; padding-bottom:10px; border-bottom:1px solid #eee;">
+        <strong style="color:#555;">Username</strong>
+        <p style="margin:5px 0 0 0; font-size:16px;">{{ user.username }}</p>
+    </div>
+
+    <div style="margin-bottom:15px; padding-bottom:10px; border-bottom:1px solid #eee;">
+        <strong style="color:#555;">Phone</strong>
+        <p style="margin:5px 0 0 0; font-size:16px;">{{ profile.phone }}</p>
+    </div>
+
+    <div style="margin-bottom:20px;">
+        <strong style="color:#555;">Place</strong>
+        <p style="margin:5px 0 0 0; font-size:16px;">{{ profile.place }}</p>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{% url 'profile_update' %}"
+           style="
+           background:#0d6efd;
+           color:white;
+           padding:10px 18px;
+           border-radius:6px;
+           text-decoration:none;
+           font-weight:600;
+           letter-spacing:0.3px;
+           ">
+           Edit Profile
+        </a>
+    </div>
+
+</div>
+{% endblock %}
